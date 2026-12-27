@@ -41,7 +41,6 @@ install_deps() {
     git
     curl
     sway
-    waybar
     foot
     fuzzel
     pcmanfm
@@ -53,17 +52,17 @@ install_deps() {
 
   case "$os" in
   void)
-    local void_pkgs=(autotiling base-devel dbus seatd greetd tuigreet)
+    local void_pkgs=(Waybar autotiling base-devel dbus seatd greetd tuigreet)
     run_sudo xbps-install -Suy "${common_pkgs[@]}" "${void_pkgs[@]}"
     ;;
   arch)
-    local arch_pkgs=(autotiling base-devel pipewire-pulse sddm)
+    local arch_pkgs=(waybar autotiling base-devel pipewire-pulse sddm)
     run_sudo pacman -Syu --needed --noconfirm "${common_pkgs[@]}" "${arch_pkgs[@]}"
     ;;
   debian)
-    local debian_pkgs=(build-essential pipx pipewire-pulse sddm)
+    local debian_pkgs=(waybar build-essential pipx pipewire-pulse sddm)
     run_sudo apt-get update
-    run_sudo apt-get install -y "${common_pkgs[@]}" "${debian_pkgs[@]}"
+    run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${common_pkgs[@]}" "${debian_pkgs[@]}"
     if ! command -v autotiling >/dev/null 2>&1; then
       pipx install autotiling
       pipx ensurepath
