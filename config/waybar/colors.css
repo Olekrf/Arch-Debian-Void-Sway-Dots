@@ -1,0 +1,13 @@
+/* Managed by riceswitcher — theme: gothic-mono */
+@define-color bg #191919;
+@define-color bg_alt #242424;
+@define-color fg #d4d4d4;
+@define-color fg_dim #7a7a7a;
+@define-color accent #c8c8c8;
+@define-color urgent #b58383;
+@define-color border #c8c8c8;
+
+/* Compatibility aliases */
+@define-color fg_muted #7a7a7a;
+@define-color border_active #c8c8c8;
+@define-color border_inactive #333333;

@@ -1,0 +1,31 @@
+{
+  "position": "top",
+  "height": 32,
+  "spacing": 8,
+  "modules-left": ["sway/workspaces", "sway/mode", "sway/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["sway/language","power-profiles-daemon", "battery", "pulseaudio", "network"],
+  "sway/window": { "max-length": 40 },
+  "clock": { "format": "{:%A %H:%M}" },
+  "battery": { "format": "{capacity}%" },
+  "pulseaudio": {
+    "format": "vol {volume}%",
+    "format-muted": "muted",
+    "on-click": "pamixer -t"
+  },
+  "network": {
+    "format-wifi": "{essid}",
+    "format-disconnected": "offline"
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "tooltip": true,
+    "format-icons": {
+        "default": "bal",
+        "performance": "perf",
+        "balanced": "bal",
+        "power-saver": "sav"
+    }
+}
+}

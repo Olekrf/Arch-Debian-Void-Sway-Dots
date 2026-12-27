@@ -1,0 +1,8 @@
+@define-color bg #12141a;
+@define-color bg_alt #1e222b;
+@define-color fg #d2d4dc;
+@define-color fg_muted #727887;
+@define-color border_active #9aa4b5;
+@define-color accent #9eb2c4;
+@define-color urgent #c78b8e;
+* { font-family: monospace; font-size: 13px; }

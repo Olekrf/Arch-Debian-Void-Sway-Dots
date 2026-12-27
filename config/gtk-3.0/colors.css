@@ -1,0 +1,177 @@
+/* Managed by riceswitcher — theme: gothic-mono */
+
+@define-color rice_bg #191919;
+@define-color rice_bg_alt #242424;
+@define-color rice_fg #d4d4d4;
+@define-color rice_fg_dim #7a7a7a;
+@define-color rice_accent #c8c8c8;
+@define-color rice_urgent #b58383;
+@define-color rice_border_active #c8c8c8;
+@define-color rice_border_inactive #333333;
+
+@define-color theme_bg_color #191919;
+@define-color theme_fg_color #d4d4d4;
+@define-color theme_base_color #242424;
+@define-color theme_text_color #d4d4d4;
+@define-color theme_selected_bg_color #c8c8c8;
+@define-color theme_selected_fg_color #191919;
+@define-color insensitive_fg_color #7a7a7a;
+@define-color borders #333333;
+@define-color unfocused_borders #333333;
+@define-color theme_unfocused_bg_color #191919;
+@define-color theme_unfocused_fg_color #7a7a7a;
+@define-color theme_unfocused_base_color #242424;
+@define-color theme_unfocused_text_color #7a7a7a;
+@define-color theme_unfocused_selected_bg_color #333333;
+@define-color theme_unfocused_selected_fg_color #d4d4d4;
+@define-color warning_color #c8c8c8;
+@define-color error_color #b58383;
+
+window,
+.background {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+menubar {
+    background-color: @rice_bg_alt;
+    background-image: none;
+    color: @theme_fg_color;
+    border-bottom: 1px solid @borders;
+}
+
+menubar > menuitem {
+    color: @theme_fg_color;
+}
+
+menubar > menuitem:hover {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+toolbar {
+    background-color: @theme_bg_color;
+    background-image: none;
+    color: @theme_fg_color;
+    border-bottom: 1px solid @borders;
+}
+
+toolbar button {
+    background-image: none;
+    color: @theme_fg_color;
+    border-color: transparent;
+}
+
+toolbar button:hover {
+    background-color: @rice_bg_alt;
+    border-color: @borders;
+}
+
+toolbar button:checked,
+toolbar button:active {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+notebook {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+notebook > header {
+    background-color: @rice_bg_alt;
+    border-color: @borders;
+}
+
+notebook > header > tabs > tab {
+    background-color: @rice_bg_alt;
+    background-image: none;
+    color: @insensitive_fg_color;
+    border-color: @borders;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+    border-color: @rice_border_active;
+}
+
+notebook > stack {
+    background-color: @theme_bg_color;
+    color: @theme_fg_color;
+}
+
+treeview.view,
+iconview.view {
+    background-color: @theme_base_color;
+    color: @theme_text_color;
+}
+
+treeview.view:selected,
+treeview.view:selected:focus,
+iconview.view:selected {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+treeview.view header button {
+    background-color: @theme_bg_color;
+    background-image: none;
+    color: @insensitive_fg_color;
+    border-color: @borders;
+}
+
+entry {
+    background-color: @theme_base_color;
+    background-image: none;
+    color: @theme_text_color;
+    border: 1px solid @borders;
+    caret-color: @theme_text_color;
+}
+
+entry:focus {
+    border-color: @rice_border_active;
+}
+
+entry selection {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+menu {
+    background-color: @rice_bg_alt;
+    color: @theme_fg_color;
+    border: 1px solid @borders;
+}
+
+menuitem {
+    color: @theme_fg_color;
+}
+
+menuitem:hover {
+    background-color: @theme_selected_bg_color;
+    color: @theme_selected_fg_color;
+}
+
+menuitem:disabled,
+*:disabled {
+    color: @insensitive_fg_color;
+}
+
+scrollbar {
+    background-color: @theme_bg_color;
+    border-color: @borders;
+}
+
+scrollbar slider {
+    background-color: @borders;
+    border-radius: 999px;
+}
+
+scrollbar slider:hover {
+    background-color: @insensitive_fg_color;
+}
+
+scrollbar slider:active {
+    background-color: @theme_selected_bg_color;
+}

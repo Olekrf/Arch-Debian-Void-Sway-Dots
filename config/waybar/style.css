@@ -1,0 +1,24 @@
+@import "colors.css";
+
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+    border-bottom: none;
+}
+#workspaces button {
+    padding: 0 5px;
+    color: @fg_muted;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+#workspaces button.focused {
+    color: @fg;
+    border-bottom: 1px solid @border_active;
+}
+#workspaces button.urgent { color: @urgent; }
+#window, #clock, #language, #battery, #pulseaudio, #network { padding: 0 6px; }
+
+* {
+    font-size: 15px;
+}
