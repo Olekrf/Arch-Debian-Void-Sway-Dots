@@ -85,12 +85,14 @@ enable_services() {
   os="$(detect_os)"
   case "$os" in
   void)
-    local svc
-    for svc in dbus seatd greetd; do
-      if [ -d "/etc/sv/$svc" ] && [ ! -e "/var/service/$svc" ]; then
-        run_sudo ln -s "/etc/sv/$svc" "/var/service/$svc"
-      fi
-    done
+    if [ -d /var/service ]; then
+      local svc
+      for svc in dbus seatd greetd; do
+        if [ -d "/etc/sv/$svc" ] && [ ! -e "/var/service/$svc" ]; then
+          run_sudo ln -s "/etc/sv/$svc" "/var/service/$svc"
+        fi
+      done
+    fi
     if [ "$(id -u)" -ne 0 ] && getent group _seatd >/dev/null 2>&1; then
       run_sudo usermod -aG _seatd "$USER"
     fi
