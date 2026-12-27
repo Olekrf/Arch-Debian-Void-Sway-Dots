@@ -1,0 +1,34 @@
+{
+  "name": "void-mono",
+  "gaps_inner": 4,
+  "gaps_outer": 0,
+  "border_width": 1,
+  "colors": {
+    "bg": "#0e0f12",
+    "bg_alt": "#181a1f",
+    "fg": "#e6e8ec",
+    "fg_dim": "#6e737d",
+    "accent": "#ffffff",
+    "urgent": "#d06060",
+    "border_active": "#d0d4dc",
+    "border_inactive": "#2a2d34",
+    "ansi": [
+      "#18191c",
+      "#8c8f96",
+      "#a6aab2",
+      "#c2c6ce",
+      "#989da6",
+      "#b0b4bc",
+      "#cfd3db",
+      "#dfe2e8",
+      "#4b4f57",
+      "#a8acb4",
+      "#c0c4cc",
+      "#dcdfe6",
+      "#b4b8c0",
+      "#cacdd4",
+      "#e8ebf0",
+      "#ffffff"
+    ]
+  }
+}

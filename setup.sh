@@ -4,6 +4,11 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIRS=(sway waybar foot fuzzel gtk-3.0 gtk-4.0)
 HOME_FILES=(.bashrc)
+WALLPAPERS_DIR="$HOME/Pictures/wallpapers"
+RICE_THEMES_DIR="$HOME/.config/rice/themes"
+RICE_STATE_FILE="$HOME/.config/rice/state.json"
+DEFAULT_THEME="gothic-mono"
+DEFAULT_WALLPAPER="dan-otis-OYFHT4X5isg-unsplash.jpg"
 
 run_sudo() {
   if [ "$(id -u)" -ne 0 ]; then
@@ -48,6 +53,7 @@ install_deps() {
     wireplumber
     adwaita-icon-theme
     xdg-desktop-portal-gtk
+    go
   )
 
   case "$os" in
@@ -101,6 +107,35 @@ enable_services() {
   esac
 }
 
+install_riceswitcher() {
+  echo "==> installing riceswitcher"
+  mkdir -p "$HOME/.local/bin"
+  GOBIN="$HOME/.local/bin" go install github.com/Olekrf/riceswitcher/cmd/riceswitcher@latest
+}
+
+init_riceswitcher_state() {
+  mkdir -p "$HOME/.config/rice"
+
+  if [ -f "$RICE_STATE_FILE" ]; then
+    return 0
+  fi
+
+  local wp_path=""
+  if [ -f "$WALLPAPERS_DIR/$DEFAULT_WALLPAPER" ]; then
+    wp_path="$WALLPAPERS_DIR/$DEFAULT_WALLPAPER"
+  else
+    wp_path="$(find "$WALLPAPERS_DIR" -maxdepth 2 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) 2>/dev/null | sort | head -n 1 || true)"
+  fi
+
+  cat >"$RICE_STATE_FILE" <<EOF
+{
+  "theme": "$DEFAULT_THEME",
+  "wallpaper": "$wp_path"
+}
+EOF
+  echo "rice state.json initialized"
+}
+
 install_configs() {
   echo "==> copying configs"
   mkdir -p "$HOME/.config"
@@ -109,6 +144,13 @@ install_configs() {
     cp -a "$DOTFILES_DIR/config/." "$HOME/.config/"
     echo ".config successful"
   fi
+  if [ -d "$DOTFILES_DIR/wallpapers" ]; then
+    mkdir -p "$WALLPAPERS_DIR"
+    cp -a "$DOTFILES_DIR/wallpapers/." "$WALLPAPERS_DIR/"
+    echo "wallpapers successful"
+  fi
+
+  init_riceswitcher_state
 
   if [ -d "$DOTFILES_DIR/home" ]; then
     cp -a "$DOTFILES_DIR/home/." "$HOME/"
@@ -128,6 +170,20 @@ sync_configs() {
       echo "config/$dir updated"
     fi
   done
+
+  if [ -d "$RICE_THEMES_DIR" ]; then
+    rm -rf "${DOTFILES_DIR:?}/config/rice/themes"
+    mkdir -p "$DOTFILES_DIR/config/rice"
+    cp -a "$RICE_THEMES_DIR" "$DOTFILES_DIR/config/rice/themes"
+    echo "config/rice/themes updated"
+  fi
+
+  if [ -d "$WALLPAPERS_DIR" ]; then
+    rm -rf "${DOTFILES_DIR:?}/wallpapers"
+    mkdir -p "$DOTFILES_DIR/wallpapers"
+    find "$WALLPAPERS_DIR" -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -exec cp -a {} "$DOTFILES_DIR/wallpapers/" \;
+    echo "wallpapers updated"
+  fi
 
   local file
   for file in "${HOME_FILES[@]}"; do
@@ -157,13 +213,13 @@ command = "tuigreet --time --remember --cmd sway"
 user = "_greeter"
 EOF
 }
-
 main() {
   case "${1:-}" in
   "")
     install_deps
     configure_greetd
     enable_services
+    install_riceswitcher
     install_configs
     echo "==> Dots are Ready!, reboot is recommended "
     ;;
