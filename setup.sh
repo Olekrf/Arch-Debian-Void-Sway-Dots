@@ -53,7 +53,7 @@ install_deps() {
     wireplumber
     adwaita-icon-theme
     xdg-desktop-portal-gtk
-    go
+    ca-certificates
   )
 
   case "$os" in
@@ -111,8 +111,24 @@ enable_services() {
 
 install_riceswitcher() {
   echo "==> installing riceswitcher"
+  local arch
+  case "$(uname -m)" in
+  x86_64) arch="amd64" ;;
+  aarch64 | arm64) arch="arm64" ;;
+  *)
+    echo "Unsupported architecture: $(uname -m)" >&2
+    exit 1
+    ;;
+  esac
+
+  local base_url="https://github.com/Olekrf/riceswitcher/releases/latest/download"
+  local bin_path="$HOME/.local/bin/riceswitcher"
+
   mkdir -p "$HOME/.local/bin"
-  GOBIN="$HOME/.local/bin" go install github.com/Olekrf/riceswitcher/cmd/riceswitcher@latest
+  if ! curl -fsSL "${base_url}/riceswitcher-linux-${arch}" -o "$bin_path"; then
+    curl -fsSL "${base_url}/rice-linux-${arch}" -o "$bin_path"
+  fi
+  chmod +x "$bin_path"
 }
 
 init_riceswitcher_state() {
