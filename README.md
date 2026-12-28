@@ -49,8 +49,6 @@ chmod +x setup.sh
 
 ### Sway
 
-> `$mod` = `Super` (Windows key). All letter keybinds use `--to-code`, so they work regardless of the active keyboard layout (EN/UA).
-
 #### Applications & Menus
 | Keybind | Action |
 | :--- | :--- |
