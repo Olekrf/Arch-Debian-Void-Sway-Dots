@@ -40,7 +40,7 @@ Configs are copied via `cp -a` instead of symlinked, so experimenting with theme
 Clone the repository and run the setup script:
 
 ```bash
-git clone [https://github.com/0lekrf/Arch-Debian-Void-Sway-Dots.git](https://github.com/0lekrf/Arch-Debian-Void-Sway-Dots.git) ~/dots
+git clone https://github.com/0lekrf/Arch-Debian-Void-Sway-Dots.git ~/dots
 cd ~/dots
 chmod +x setup.sh
 ./setup.sh
