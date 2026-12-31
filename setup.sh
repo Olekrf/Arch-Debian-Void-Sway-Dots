@@ -57,7 +57,7 @@ install_deps() {
     swaybg
     grim
     slurp
-    wl-copy
+    wl-clipboard
     pamixer
     brightnessctl
   )
