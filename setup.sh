@@ -54,19 +54,25 @@ install_deps() {
     adwaita-icon-theme
     xdg-desktop-portal-gtk
     ca-certificates
+    swaybg
+    grim
+    slurp
+    wl-copy
+    pamixer
+    brightnessctl
   )
 
   case "$os" in
   void)
-    local void_pkgs=(Waybar autotiling base-devel dbus seatd greetd tuigreet)
+    local void_pkgs=(mako Waybar firefox autotiling base-devel dbus seatd greetd tuigreet)
     run_sudo xbps-install -Suy "${common_pkgs[@]}" "${void_pkgs[@]}"
     ;;
   arch)
-    local arch_pkgs=(waybar autotiling base-devel pipewire-pulse sddm)
+    local arch_pkgs=(waybar mako firefox autotiling base-devel pipewire-pulse sddm)
     run_sudo pacman -Syu --needed --noconfirm "${common_pkgs[@]}" "${arch_pkgs[@]}"
     ;;
   debian)
-    local debian_pkgs=(waybar build-essential pipx pipewire-pulse sddm)
+    local debian_pkgs=(waybar build-essential pipx mako-notifier firefox-esr pipewire-pulse sddm)
     run_sudo apt-get update
     run_sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "${common_pkgs[@]}" "${debian_pkgs[@]}"
     if ! command -v autotiling >/dev/null 2>&1; then
